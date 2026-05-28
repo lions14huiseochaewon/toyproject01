@@ -8,8 +8,6 @@ from .serializers import PostSerializer, RecordSerializer
 from rest_framework.permissions import IsAuthenticated
 
 class PostListView(APIView):
-    permission_classes = [IsAuthenticated]
-    
     def get(self, request:HttpRequest,format = None):
         posts = Post.objects.all()
         serializer = PostSerializer(posts,many=True)
@@ -22,6 +20,7 @@ class PostListView(APIView):
             return Response(serializer.data,status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 class PostDetailView(APIView):
+    permission_classes = [IsAuthenticated]
     def get_object(self,pk):
         try:
             return Post.objects.get(pk=pk)
@@ -46,6 +45,7 @@ class PostDetailView(APIView):
         post.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
 class RecordView(APIView):
+    permission_classes = [IsAuthenticated]
     def post(self, request:HttpRequest,format=None):
         serializer = RecordSerializer(data=request.data)
         if serializer.is_valid():
